@@ -839,12 +839,27 @@ class AganetWXCompareData(SearchList):
 
             # Per-month within each year (for the "whole year" view): rain is a
             # monthly total, everything else a monthly average.
-            year_agg = 'SUM' if agg == 'sum' else 'AVG'
+            #
+            # The average is taken over DAILY values, not raw records. Averaging
+            # records directly weights each day by how many rows it holds, so a
+            # spell logged at a shorter archive interval (or a month with an
+            # outage) pulls the monthly mean toward the denser days. Rain and
+            # the max aggregates are summed/maxed, where that does not apply.
+            year_agg = 'SUM' if agg == 'sum' else ('MAX' if agg == 'max' else 'AVG')
             year_map = {}
-            ysql = ("SELECT strftime('%%Y', dateTime, 'unixepoch', 'localtime') yr, "
-                    "CAST(strftime('%%m', dateTime, 'unixepoch', 'localtime') AS INTEGER) mo, "
-                    "%s(%s) FROM %s WHERE %s IS NOT NULL GROUP BY yr, mo"
-                    % (year_agg, col, table, col))
+            if year_agg == 'AVG':
+                ysql = ("SELECT yr, mo, AVG(dv) FROM ("
+                        "SELECT strftime('%%Y', dateTime, 'unixepoch', 'localtime') yr, "
+                        "CAST(strftime('%%m', dateTime, 'unixepoch', 'localtime') AS INTEGER) mo, "
+                        "strftime('%%j', dateTime, 'unixepoch', 'localtime') dy, "
+                        "AVG(%s) dv FROM %s WHERE %s IS NOT NULL "
+                        "GROUP BY yr, mo, dy) GROUP BY yr, mo"
+                        % (col, table, col))
+            else:
+                ysql = ("SELECT strftime('%%Y', dateTime, 'unixepoch', 'localtime') yr, "
+                        "CAST(strftime('%%m', dateTime, 'unixepoch', 'localtime') AS INTEGER) mo, "
+                        "%s(%s) FROM %s WHERE %s IS NOT NULL GROUP BY yr, mo"
+                        % (year_agg, col, table, col))
             for yr, mo, val in db_manager.genSql(ysql):
                 if val is None or mo is None:
                     continue

@@ -1,3 +1,14 @@
+1.8.39  2026-12-16
+  * History page, "Whole year" view: monthly averages were computed over
+    archive records rather than over daily values, so each day was weighted by
+    how many rows it held. A spell logged at a shorter archive interval, or a
+    month with an outage, pulled the monthly mean toward the denser days. On
+    an evenly logged archive the error is small (about 0.1 C), but a changed
+    archive interval can skew a month by several degrees. The average is now
+    taken over daily means.
+  * History page, "Whole year" view: UV showed a monthly average. UV is a peak
+    reading, so it now shows the monthly maximum, matching the day view.
+
 1.8.38  2026-12-16
   * Radio diagnostics now group under Sensor Status instead of Other Sensors.
     rxCheckPercent (Davis signal quality), snr and linkQuality are about the
