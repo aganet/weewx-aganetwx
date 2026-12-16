@@ -43,7 +43,8 @@ def _bucket(key):
     if k.startswith('leafwet') or k.startswith('leaftemp') or k.startswith('leaf'):
         return 'leaf'
     if 'battery' in k or k.endswith('_batt') or 'voltage' in k or k.startswith('supplyvolt') \
-            or k.startswith('consbattery') or 'signal' in k or 'rssi' in k:
+            or k.startswith('consbattery') or 'signal' in k or 'rssi' in k \
+            or k in ('rxcheckpercent', 'snr', 'linkquality'):
         return 'status'
     if k.startswith('pm') or k.startswith('aqi') or k.startswith('co2') \
             or k in ('co', 'nh3', 'no2', 'o3', 'so2', 'pb'):
@@ -92,6 +93,7 @@ UNLABELLED = {
     'hail': 'Hail', 'hailRate': 'Hail Rate',
     'hailBatteryStatus': 'Hail Battery', 'snowBatteryStatus': 'Snow Battery',
     'uvBatteryStatus': 'UV Battery',
+    'snr': 'Signal to Noise', 'linkQuality': 'Link Quality',
 }
 
 

@@ -1,3 +1,10 @@
+1.8.38  2026-12-16
+  * Radio diagnostics now group under Sensor Status instead of Other Sensors.
+    rxCheckPercent (Davis signal quality), snr and linkQuality are about the
+    link, not the weather, so they belong with the batteries and signal
+    strengths. snr and linkQuality also get labels, as WeeWX ships none and
+    they would otherwise show as raw database keys.
+
 1.8.37  2026-11-23
   * The documented about.inc override now works. Dropping an about.inc next
     to the template was supposed to replace the About page prose, but the
