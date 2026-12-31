@@ -56,7 +56,7 @@
   var redraw = {};
   function chart(id) {
     var el = document.getElementById(id);
-    if (!el) return null;
+    if (!el || !window.echarts) return null;
     if (!charts[id]) charts[id] = echarts.init(el);
     return charts[id];
   }

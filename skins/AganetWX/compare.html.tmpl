@@ -26,20 +26,20 @@
             <span>$lbl('Month')</span>
             <select id="cmpx-month">
               #for $i, $mn in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'])
-              <option value="#echo '%02d' % ($i + 1)#">$lbl($mn)</option>
+              <option class="i18n" data-i18n="$mn" value="#echo '%02d' % ($i + 1)#">$gettext($mn)</option>
               #end for
             </select>
           </label>
           <label class="cmpx-field">
             <span>$lbl('Metric')</span>
             <select id="cmpx-metric">
-              <option value="temp">$lbl('Temperature')</option>
-              <option value="rain">$lbl('Rain')</option>
-              <option value="wind">$lbl('Wind Speed')</option>
-              <option value="humidity">$lbl('Humidity')</option>
-              <option value="pressure">$lbl('Barometer')</option>
-              <option value="uv">$lbl('UV Index')</option>
-              <option value="radiation">$lbl('Solar Radiation')</option>
+              <option class="i18n" data-i18n="Temperature" value="temp">$gettext('Temperature')</option>
+              <option class="i18n" data-i18n="Rain" value="rain">$gettext('Rain')</option>
+              <option class="i18n" data-i18n="Wind Speed" value="wind">$gettext('Wind Speed')</option>
+              <option class="i18n" data-i18n="Humidity" value="humidity">$gettext('Humidity')</option>
+              <option class="i18n" data-i18n="Barometer" value="pressure">$gettext('Barometer')</option>
+              <option class="i18n" data-i18n="UV Index" value="uv">$gettext('UV Index')</option>
+              <option class="i18n" data-i18n="Solar Radiation" value="radiation">$gettext('Solar Radiation')</option>
             </select>
           </label>
         </div>

@@ -40,6 +40,6 @@
   </div>
   <div id="webcam-lightbox" class="webcam-lightbox" hidden>
     <button type="button" class="webcam-lightbox-close" aria-label="Close">&times;</button>
-    <img class="webcam-lightbox-img" src="" alt="Webcam">
+    <img class="webcam-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Webcam">
   </div>
 #end if

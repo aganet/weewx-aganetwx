@@ -223,6 +223,8 @@ silently ignored.
 | `about.operator` / `website_url` / `website_text` / `email` | string | empty | About-page contact fields |
 | `about.hardware` | string | empty | Override the hardware label (else WeeWX's value) |
 | `about.show_coordinates` | bool | `true` | Show exact coords and map link on About; `false` for privacy |
+| `social.url` | string | empty | Public address of the report (e.g. `https://example.com/weewx`). Adds `og:url` and a canonical link to every page. Link-preview title and description are emitted even without it |
+| `social.image` | string | empty | Preview picture for shared links: an absolute URL, or a path relative to `social.url` (the webcam image works well) |
 | `analytics.head` | string | empty | Tracking / verification snippet injected verbatim just before `</head>` on every page. Any provider (Umami, Plausible, Matomo, GA4, self-hosted). Empty = nothing loads |
 | `analytics.body` | string | empty | Same, injected just before `</body>` (for snippets that ask to go at the end of the body) |
 | `branding.show_footer_coords` | bool | `true` | Lat/long/altitude in footer |

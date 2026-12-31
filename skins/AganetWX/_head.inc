@@ -24,8 +24,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>$station.location</title>
+#set $page_titles = {'yesterday': 'Yesterday', 'week': 'Week', 'month': 'Month', 'year': 'Year', 'lastyear': 'Last Year', 'archive': 'Archive', 'compare': 'History', 'cameras': 'Cameras', 'about': 'About', 'status': 'Status'}
+#set $page = $getVar('active', 'current')
+#set $page_title = ($gettext($page_titles[$page]) + ' | ' + $station.location) if $page in $page_titles else $station.location
+  <title>$page_title</title>
   <meta name="description" content="$station.location: $gettext('Meta description')">
+## Link previews for social and messaging apps. og:url, canonical and og:image
+## need absolute URLs, so they appear only when Extras.social.url is set.
+#set $og_base = $str($getVar('Extras.social.url', '')).strip().rstrip('/')
+#set $og_img = $str($getVar('Extras.social.image', '')).strip()
+#if $og_img and not $og_img.startswith(('http://', 'https://'))
+#set $og_img = ($og_base + '/' + $og_img.lstrip('/')) if $og_base else ''
+#end if
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$page_title">
+  <meta property="og:description" content="$station.location: $gettext('Meta description')">
+#if $og_base
+#set $og_url = $og_base + '/' + ('' if $page == 'current' else $page + '.html')
+  <meta property="og:url" content="$og_url">
+  <link rel="canonical" href="$og_url">
+#end if
+#if $og_img
+  <meta property="og:image" content="$og_img">
+  <meta name="twitter:card" content="summary_large_image">
+#else
+  <meta name="twitter:card" content="summary">
+#end if
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -90,14 +114,15 @@
       --m-ink: $th_dink;
     }
   </style>
+## ECharts is about 1 MB: skip it on the pages that draw no chart.
+#if $page not in ('about', 'archive', 'cameras', 'status')
   <script src="lib/echarts.min.js?v=$getVar('SKIN_VERSION', '')" defer></script>
+#end if
 #if $getVar('i18n_enabled', False)
-  <script>
-    // All enabled languages' strings, for the client-side switcher. The page is
-    // server-rendered in $lang; the switcher swaps labels with no reload.
-    window.AGANETWX_LANG = "$lang";
-    window.AGANETWX_I18N_ALL = $i18n_json;
-  </script>
+## The page is server-rendered in $lang. The other languages' strings live in
+## i18n.js, shared and cached across pages, for the client-side switcher.
+  <script>window.AGANETWX_LANG = "$lang";</script>
+  <script src="i18n.js?v=$i18n_rev" defer></script>
 #end if
   <script>
     // Skin version + optional update check (see initUpdateCheck in aganetwx.js).
@@ -146,12 +171,12 @@ $an_head
     })();
   </script>
 
-  <div class="header">
+  <header class="header">
     <div class="gradient boxshadow">
       <div class="header_contents">
         <div class="header_top">
           <div>
-            <div class="station_name">$station.location</div>
+            <h1 class="station_name">$station.location</h1>
             ## Sub-line under the station name. header_subtitle_show turns it on
             ## or off. When on, header_subtitle sets the text; empty uses the
             ## station hardware (e.g. "Davis Vantage Pro2"), then a generic line.
@@ -169,16 +194,16 @@ $an_head
           <div class="header_meta">
 #if $tf($getVar('Extras.theme.switcher', True))
             <div class="theme-switch"><label for="theme-select" class="switch-lbl">$lbl('Theme'):</label>
-              <select id="theme-select" aria-label="Theme">
-                <option value="modern">$lbl('Modern')</option>
-                <option value="classic">$lbl('Classic')</option>
-                <option value="dark">$lbl('Dark')</option>
+              <select id="theme-select">
+                <option class="i18n" data-i18n="Modern" value="modern">$gettext('Modern')</option>
+                <option class="i18n" data-i18n="Classic" value="classic">$gettext('Classic')</option>
+                <option class="i18n" data-i18n="Dark" value="dark">$gettext('Dark')</option>
               </select>
             </div>
 #end if
 #if $getVar('i18n_enabled', False)
             <div class="lang-switch"><label for="lang-select" class="switch-lbl">$lbl('Language label'):</label>
-              <select id="lang-select" aria-label="Language">
+              <select id="lang-select">
 #for $l in $i18n_langs
                 <option value="$l.code">$l.name</option>
 #end for
@@ -189,7 +214,7 @@ $an_head
         </div>
       </div>
     </div>
-  </div>
+  </header>
 
 ## Main webcam banner (aligned to content width), on the Current page. This is
 ## the original single camera: the flat [[webcam]] url/title/etc. Additional
@@ -226,7 +251,7 @@ $an_head
   #if $wc_zoom
   <div id="webcam-lightbox" class="webcam-lightbox" hidden>
     <button type="button" class="webcam-lightbox-close" aria-label="Close">&times;</button>
-    <img class="webcam-lightbox-img" src="" alt="$wc.get('title', 'Webcam')">
+    <img class="webcam-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="$wc.get('title', 'Webcam')">
   </div>
   #end if
 #end if

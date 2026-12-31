@@ -1,3 +1,22 @@
+1.8.40  2026-12-31
+  * The generated pages now pass the W3C HTML checker with no errors or
+    warnings. The theme, month and metric dropdowns wrapped their text in a
+    span, which is not allowed inside an option, and the hidden webcam lightbox
+    image had an empty src.
+  * Pages are much smaller. The strings for every enabled language were
+    embedded in each page (about 84 KB of a 105 KB page). They now live in one
+    i18n.js that the browser caches, so a page is 11 to 29 KB.
+  * ECharts (about 1 MB) is no longer loaded on the About, Archive, Cameras and
+    Status pages, which draw no chart.
+  * Each page has its own title ("Week | <station>") instead of all eleven
+    sharing one, and the station name is a real h1 inside header/footer
+    landmarks. The theme and language dropdowns are named by their translated
+    labels rather than a fixed English aria-label.
+  * Link previews: every page carries Open Graph and Twitter card tags, so a
+    shared link shows the station name and description. Set Extras.social.url
+    and Extras.social.image to add the page address, a canonical link and a
+    preview picture.
+
 1.8.39  2026-12-16
   * History page, "Whole year" view: monthly averages were computed over
     archive records rather than over daily values, so each day was weighted by

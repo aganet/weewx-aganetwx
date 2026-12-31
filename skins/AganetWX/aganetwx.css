@@ -65,7 +65,7 @@ a:focus-visible, button:focus-visible, .navtab:focus-visible {
 .header { min-height: 0; }
 .header .gradient { padding: 0; }
 .header_contents { max-width: 1100px; margin: 0 auto; padding: 9px 20px; }
-.station_name { font-size: 19px; font-weight: bold; line-height: 1.15; }
+.station_name { margin: 0; font-size: 19px; font-weight: bold; line-height: 1.15; }
 .station_sub  { font-size: 10.5pt; margin-top: 2px; }
 .header_top {
   display: flex; align-items: center; justify-content: space-between;

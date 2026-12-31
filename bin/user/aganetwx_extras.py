@@ -5,6 +5,7 @@ loads the [Texts] of each configured language for the in-page switcher ($i18n)."
 import json
 import os
 import time
+import zlib
 
 import configobj
 
@@ -425,8 +426,11 @@ class AganetWXI18n(SearchList):
         return texts, texts.get('Language')
 
     def get_extension_list(self, timespan, db_lookup):
+        i18n_json = json.dumps(self.dicts, ensure_ascii=True)
         return [{
-            'i18n_json': json.dumps(self.dicts, ensure_ascii=True),
+            'i18n_json': i18n_json,
+            # Cache-buster for i18n.js: changes when any translation does.
+            'i18n_rev': '%08x' % zlib.crc32(i18n_json.encode('ascii')),
             'i18n_langs': self.names,
             'i18n_enabled': len(self.names) > 1,
         }]

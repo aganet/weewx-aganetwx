@@ -17,7 +17,7 @@ def loader():
 class AganetWXInstaller(ExtensionInstaller):
     def __init__(self):
         super(AganetWXInstaller, self).__init__(
-            version="1.8.39",
+            version="1.8.40",
             name="AganetWX",
             description="AganetWX: a configurable WeeWX dashboard skin with interactive charts, multiple layouts, and i18n.",
             author="George Anestopoulos",
@@ -63,6 +63,7 @@ class AganetWXInstaller(ExtensionInstaller):
                     "skins/AganetWX/_webcams.inc",
                     "skins/AganetWX/aganetwx.css",
                     "skins/AganetWX/aganetwx.js",
+                    "skins/AganetWX/i18n.js.tmpl",
                     "skins/AganetWX/favicon.ico",
                     "skins/AganetWX/favicon.svg",
                     "skins/AganetWX/apple-touch-icon.png",
